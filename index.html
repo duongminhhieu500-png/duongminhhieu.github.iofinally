@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thiệp Mời Tốt Nghiệp - Level Vô Cực</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #0b1d3a, #020b1a);
+      color: white;
+    }
+
+    /* BẦU TRỜI + SAO */
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background-image: radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+                        radial-gradient(1px 1px at 80% 40%, #fff, transparent),
+                        radial-gradient(1px 1px at 50% 70%, #fff, transparent),
+                        radial-gradient(2px 2px at 30% 80%, #fff, transparent),
+                        radial-gradient(1px 1px at 90% 60%, #fff, transparent);
+      background-size: cover;
+      z-index: 1;
+      animation: twinkle 4s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+
+    /* SAO BĂNG */
+    .shooting-star {
+      position: fixed;
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, white, transparent);
+      animation: shoot 3s linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes shoot {
+      0% {
+        transform: translate(-200px, -200px) rotate(45deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      100% {
+        transform: translate(120vw, 120vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    /* MẶT TRĂNG */
+    .moon {
+      position: fixed;
+      top: 50px;
+      right: 60px;
+      width: 120px;
+      height: 120px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 0 40px rgba(255,255,255,0.6);
+      z-index: 2;
+    }
+
+    /* SÓNG BIỂN */
+    .ocean {
+      position: absolute;
+      bottom: 0;
+      width: 200%;
+      height: 35vh;
+      background: linear-gradient(180deg, #0a2a66, #02152f);
+      animation: waveMove 10s linear infinite;
+      z-index: 3;
+    }
+
+    .wave {
+      position: absolute;
+      width: 200%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.15), transparent 70%);
+      animation: waveFloat 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveMove {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes waveFloat {
+      from { transform: translateY(0); }
+      to { transform: translateY(15px); }
+    }
+
+    /* CARD THIỆP */
+    .card {
+      position: relative;
+      z-index: 5;
+      max-width: 420px;
+      margin: 100px auto 0;
+      background: linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+      border-radius: 25px;
+      padding: 40px 25px 35px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 60px rgba(0,0,0,0.4);
+      text-align: center;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .graduation-hat {
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      font-size: 50px;
+      animation: floatHat 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatHat {
+      from { transform: translateY(0); }
+      to { transform: translateY(-10px); }
+    }
+
+    .card h1 {
+      margin: 10px 0 15px;
+      font-size: 34px;
+      text-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    .card .subtitle {
+      color: #ffd36b;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .info {
+      margin: 12px 0;
+      font-size: 15px;
+      opacity: 0.9;
+    }
+
+    .info span {
+      margin-right: 6px;
+    }
+
+    .btn {
+      margin-top: 22px;
+      background: linear-gradient(145deg, #ffb347, #ffcc33);
+      border: none;
+      border-radius: 30px;
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #2c1a00;
+      box-shadow: 0 0 20px rgba(255,180,60,0.6);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 35px rgba(255,200,100,0.9);
+    }
+
+    /* POPUP */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .popup {
+      background: linear-gradient(145deg, #1a2b55, #0b1535);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0,0,0,0.6);
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup h2 {
+      margin-bottom: 15px;
+    }
+
+    .popup input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .popup button {
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      font-weight: bold;
+      background: linear-gradient(145deg, #ffb347, #ffcc33);
+      cursor: pointer;
+    }
+
+    /* PHÁO HOA */
+    .firework {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: white;
+      animation: explode 1.2s ease-out forwards;
+      z-index: 50;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(25); opacity: 0; }
+    }
+
+    /* ÁNH SÁNG FLASH */
+    .flash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      opacity: 0;
+      z-index: 100;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stars"></div>
+  <div class="moon"></div>
+
+  <!-- Sao băng -->
+  <div class="shooting-star" style="top: 20%; left: -200px; animation-delay: 0s;"></div>
+  <div class="shooting-star" style="top: 50%; left: -200px; animation-delay: 1.5s;"></div>
+  <div class="shooting-star" style="top: 80%; left: -200px; animation-delay: 3s;"></div>
+
+  <!-- Sóng biển -->
+  <div class="ocean">
+    <div class="wave"></div>
+  </div>
+
+  <!-- Thiệp -->
+  <div class="card">
+    <div class="graduation-hat">🎓</div>
+    <div class="subtitle">GRADUATION</div>
+    <h1>DƯƠNG MINH HIẾU</h1>
+    <div class="info">⏰ 10:00 – 08.02.2026</div>
+    <div class="info">📍 Lễ tốt nghiệp – Trường THCS Xuân Hòa</div>
+    <button class="btn" onclick="openPopup()">XÁC NHẬN THAM DỰ</button>
+  </div>
+
+  <!-- Popup -->
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <h2>Nhập tên người tham dự</h2>
+      <input type="text" id="guestName" placeholder="Nhập tên của bạn..." />
+      <br />
+      <button onclick="confirmAttendance()">Xác nhận</button>
+    </div>
+  </div>
+
+  <!-- Flash -->
+  <div class="flash" id="flash"></div>
+
+  <script>
+    function openPopup() {
+      document.getElementById('overlay').style.display = 'flex';
+    }
+
+    function confirmAttendance() {
+      const name = document.getElementById('guestName').value.trim();
+      if (!name) {
+        alert('Vui lòng nhập tên!');
+        return;
+      }
+
+      document.getElementById('overlay').style.display = 'none';
+
+      flashEffect();
+      launchFireworks();
+
+      setTimeout(() => {
+        alert('🎉 Cảm ơn ' + name + ' đã xác nhận tham dự!');
+      }, 500);
+    }
+
+    function flashEffect() {
+      const flash = document.getElementById('flash');
+      flash.style.opacity = 1;
+      setTimeout(() => {
+        flash.style.opacity = 0;
+      }, 200);
+    }
+
+    function launchFireworks() {
+      for (let i = 0; i < 12; i++) {
+        setTimeout(() => {
+          createFirework();
+        }, i * 150);
+      }
+    }
+
+    function createFirework() {
+      const fw = document.createElement('div');
+      fw.className = 'firework';
+      fw.style.left = Math.random() * 100 + 'vw';
+      fw.style.top = Math.random() * 60 + 'vh';
+      fw.style.background = `hsl(${Math.random() * 360}, 100%, 60%)`;
+      document.body.appendChild(fw);
+
+      setTimeout(() => {
+        fw.remove();
+      }, 1200);
+    }
+  </script>
+
+</body>
+</html>
